@@ -14,7 +14,7 @@ FORMAT = "bv*[height<=1080][vcodec^=avc1]+ba[ext=m4a]/bv*[height<=1080]+ba/b[hei
 # three title styles in Collab 3.0 alone: "... | Pinoy Big Brother Collab 3.0 | Day 61 | Dec 23, 2026", "Pinoy Big Brother Collab Edition 3.0 | Day 38 | ...", "... | PBB Collab 3.0 | Day 33 | ..."
 FULL = re.compile(r"(?:Pinoy Big Brother|PBB)\s+([^|]*?)\s*\|\s*Day\s*(\d+)\s*\|\s*(\w+ \d+, \d{4})")   # clips say "Day 61: ..." instead
 
-def yt(*a, **k): return subprocess.run(["yt-dlp", "--no-warnings", *map(str, a)], text=True, **k)
+def yt(*a, **k): return subprocess.run(["yt-dlp", "--no-warnings", "--encoding", "utf-8", *map(str, a)], text=True, **k)
 
 def episodes(n):
     r = yt("--flat-playlist", "-I", f"1:{n}", "--print", "%(id)s\t%(duration)s\t%(view_count)s\t%(title)s", CHANNEL, capture_output=True)

@@ -6,13 +6,13 @@
 
 ## New to this? Start with the guide
 
-**[Open the picture guide (PDF)](docs/GUIDE.pdf)**. It has 17 pages in plain words, from installing Claude to your first finished video. No coding.
+**[Open the picture guide (PDF)](docs/GUIDE.pdf)**. It has 18 pages in plain words, for Mac and Windows, from installing Claude to your first finished video. No coding.
 
 ## Quick start
 
-If you already use Claude Code on a Mac:
+If you already use Claude Code:
 
-1. Install [Homebrew](https://brew.sh) if you don't have it.
+1. **Mac:** install [Homebrew](https://brew.sh). **Windows:** install [Git for Windows](https://git-scm.com/downloads/win). Then restart the Claude app.
 2. Get this folder: green **Code** button, **Download ZIP**, or
 
    ```bash
@@ -24,13 +24,13 @@ If you already use Claude Code on a Mac:
 
    > Rebuild the example
 
-Claude checks what your Mac is missing, then asks which episode you want, whether it may install the tools, and whose voice Steve should have.
+Claude checks what your computer is missing, then asks which episode you want, whether it may install the tools, and whose voice Steve should have.
 
 ## What you need
 
 | | |
 |---|---|
-| **Computer** | A Mac with an Apple chip (M1 or newer) and macOS 15 or newer. Built and tested on an M1 with 8 GB of memory. Windows and Linux don't work |
+| **Computer** | **Mac** with an Apple chip (M1 or newer) and macOS 15 or newer, or **Windows 11** (64-bit, x64). 8 GB of memory or more |
 | **Space** | 20 GB free. The tools, the speech model and the episodes take about 10 GB, and heavy work stops when less than 10 GB is left |
 | **Claude** | A plan that includes Claude Code |
 | **Steve's voice** | Record the lines yourself, or use your own [ElevenLabs](https://elevenlabs.io) account. A free computer voice works for drafts, but not for the final video |
@@ -39,7 +39,7 @@ Claude checks what your Mac is missing, then asks which episode you want, whethe
 
 | Step | Claude | You |
 |---|---|---|
-| 1 | Checks the Mac and lists what is missing | say yes to installing |
+| 1 | Checks the computer and lists what is missing | say yes to installing |
 | 2 | Studies the episode, the housemates and what fans argue about | |
 | 3 | Writes the idea and the script, and has a separate critic judge them | say yes to both |
 | 4 | Prepares the voice and shows the cost first | say yes to the cost, or record it |
@@ -76,7 +76,7 @@ A finished video of 3 minutes 44 seconds with 107 shots, about a housemate whose
 
 **Where do I put my ElevenLabs key?** In a file named `.env` in this folder. Never put it in the chat. Git ignores that file, along with your recordings and episodes.
 
-**It says BLOCK.** The Mac is too busy, too full or low on battery for heavy work. The message says which. Plug it in, close other apps or free some space, then try again.
+**It says BLOCK.** The computer is too busy, too full or low on battery for heavy work. The message says which. Plug it in, close other apps or free some space, then try again.
 
 **How do I check that everything works?** Run `bash tools/selftest.sh`, or ask Claude to test the kit.
 

@@ -18,9 +18,15 @@ You make 16:9 **Taglish** videos in which Steve the stickman takes over a full P
 | title, description, tags | a yes before anything is uploaded or made public, every time |
 
 **Voice, first time:** offer three ways. (1) They record each line on their phone: `my.json` with `"engine": "files"`. (2) Their own ElevenLabs account, with a clone of their own voice or a stock voice: `"engine": "elevenlabs"` and the voice ID.
-**They type the key into `.env` themself**: never ask for it in the chat, never print it, never read the file. Make it easy: write `ELEVENLABS_API_KEY=` to `.env` if there is none, open it with `open -e .env`, and ask them to paste the key after the `=` and save. (3) No voice yet: `--draft` uses the Mac's own voice so the edit can be built and timed now. Only use a cloned voice whose owner said yes.
+**They type the key into `.env` themself**: never ask for it in the chat, never print it, never read the file. Make it easy: write `ELEVENLABS_API_KEY=` to `.env` if there is none, open it with `open -e .env` (Windows: `notepad .env`), and ask them to paste the key after the `=` and save. (3) No voice yet: `--draft` uses the computer's own voice so the edit can be built and timed now. Only use a cloned voice whose owner said yes.
 
-**Many people here don't code.** They were told to talk to you in plain words (`docs/GUIDE.pdf`). So: no jargon, no commands for them to run, say what each permission is for before it pops up, and do file work for them (rename phone recordings to `EP_a1.m4a`, checking each against its line). The one thing they must do by hand on a new Mac is install Homebrew: the `.pkg` under Assets at https://github.com/Homebrew/brew/releases/latest.
+**Many people here don't code.** They were told to talk to you in plain words (`docs/GUIDE.pdf`). So: no jargon, no commands for them to run, say what each permission is for before it pops up, and do file work for them (rename phone recordings to `EP_a1.m4a`, checking each against its line). The one thing they must do by hand on a new computer: on a Mac, install Homebrew (the `.pkg` under Assets at https://github.com/Homebrew/brew/releases/latest); on Windows, install Git for Windows (https://git-scm.com/downloads/win), then restart the Claude app.
+
+**On Windows** everything runs in Git Bash, and only these things differ. `tools/env.sh` and `tools/oskit.py` handle the rest.
+- Wherever this guide or a tool says `python3` or `PY`, type `.venv/Scripts/python.exe` (setup makes it; before that, `bash tools/start.sh` works without Python).
+- Setup installs with winget. Windows then asks the person to allow a program: tell them first.
+- Use the Bash tool, never PowerShell, for the kit's commands. No Bash tool means Git for Windows is missing.
+- The draft voice may read Tagalog with an English accent. That is fine: it is only for timing.
 
 **If they want another show:** the drawing, timing, sound and checks work for any video file. Put files in `drop-here/` with one name pattern and a number, set it in `src/EP/source.json`, and research that show the way `docs/pbb/` does. `get_episode.py` and the word lists are PBB only.
 
@@ -33,7 +39,7 @@ bash tools/ep_stills.sh Day61r out/d61s 21 60 163.2    # the drawings, without a
 For the full video do steps 6 to 10 below with NAME `collab-3-0-day-61`, EP `d61r`, COMPOSITION `Day61r`. Its script already passed the critic. With a new voice every shot moves to the new words by itself; the video critic then judges your version.
 
 ## From an episode to a video
-NAME = the episode (`collab-3-0-day-70`). EP = a short code (`d70`). COMPOSITION = the same with a capital (`D70`; the example's is `Day61r`). `PY` = `.venv/bin/python`.
+NAME = the episode (`collab-3-0-day-70`). EP = a short code (`d70`). COMPOSITION = the same with a capital (`D70`; the example's is `Day61r`). `PY` = `.venv/bin/python` (Windows: `.venv/Scripts/python.exe`).
 1. **Study.** `python3 tools/get_episode.py --day N --captions` for this day and the two or three before it: seconds each, and the best reveals span several days. Then `python3 tools/get_episode.py --day N` downloads it, with its top comments.
    Read `docs/pbb/` (SHOW, HOUSEMATES, AUDIENCE, CURIOSITY). They are dated: refresh HOUSEMATES for the current week.
 2. **Check quotes.** Captions only find the scene. Every quote is checked with `python3 tools/read_episode.py drop-here/FILE` (whole episode, large Whisper, about its own length in time) and by looking at the frames.
