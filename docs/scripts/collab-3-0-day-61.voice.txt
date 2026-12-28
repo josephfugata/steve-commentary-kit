@@ -1,0 +1,35 @@
+a1 | [intense] What if... 'yung buong buhay mo, shooting pala?
+a2 | [fast] Kumakain ka, rolling. Umiiyak ka, rolling. Natutulog ka, nakanganga, ROLLING!
+a3 | [low, cold] Tapos walang sumisigaw ng CUT. Si Jeyo 'yan, sixty one days na.
+a4 | [confident] Mamaya, may magsasabi rin ng CUT para sa kanya. At hindi si Kuya.
+b1 | [amused] Bangka. Sa SALA. Para sa lechon! Six hundred minutes na sagwan. Isang minuto, isang kilometro pauwi ng Palawan.
+b2 | [building] Sagwan nang sagwan. Pawis na pawis. Tumingin siya sa labas... SALA pa rin.
+b3 | [deadpan] Bro. EDSA 'yan.
+b4 | [turning serious] Pero if you think about it... taga-Palawan, binigyan ng bangka. Na hindi naman makakauwi.
+c1 | [fast] Did you realize? Twenty four hours may camera si Jeyo. 'Yung napanood mo? Thirty three minutes. Hati pa silang lahat d'on!
+c2 | [low] What if 'yung pinakamabigat na nangyari sa kanya... wala sa thirty three?
+c3 | [flat] Parang story mo. Naka-smile lahat. 'Yung iyak sa C R? Zero views.
+d1 | [conspiratorial] Fact. Dati, may twenty four seven livestream ang P B B. November twenty one, in-off nila. Online harassment daw, sabi ng A B S at G M A.
+d2 | [quiet] What if lang, ha... may tatay na d'on lang nakikita 'yung anak niya. Tapos isang gabi...
+e1 | [cocky, fast] Eto pa! Akala ni Jeyo, lechon lang ang premyo. Alam ng lahat, PAMILYA niya! Parang may script silang lahat... siya lang ang walang kopya!
+e2 | [fast] Nung birthday ni Allen, si Jeyo ang gumawa ng cake. Ngayon, si Allen, kasama sa nagtatago!
+e3 | [fast] 'Pag tumahimik ang tropa pagpasok mo... what if birthday mo lang?
+f1 | [sharp, fast] Rewind! Narinig mo? Nanay. Kapatid. O, sino'ng kulang?
+f2 | [sly, fast] Chismis sa comments, favorite daw siya ni Kuya. Ewan ko. Pero 'pag favorite ka ng director... mas marami kang TAKE!
+f3 | [sudden calm] Theory ko? 'Pag may tinatago ang director, d'on ka niya paiiyakin.
+g1 | [warm] Eto, ngayon ko lang na-realize. Bago pa si Kuya, may camera na sa bahay nila. Vlogger ang tatay niya.
+g2 | [playful] Parang nanay mo. "Anak, smile!" Ikaw naman, "Ma, 'wag na. Nakakahiya."
+g3 | [slower] Pero sa bahay ni Kuya? Ang daming camera. Walang Daddy.
+g4 | [barely] What if... nakatingin pa rin pala siya?
+h1 | [steady] Para saan ba 'yung CUT? Para hindi ka muna housemate. Anak ka muna.
+h2 | [frowning] Teka. Bakit nagre-record pa?
+i1 | [whispering, very slow] ...Cut.
+i2 | [low, close] Sixty one days na rolling. Tapos pumasok si Daddy. 'Yung CUT, hindi pala sinisigaw. Dumarating.
+j0 | [sure] Naalala mo 'yung sabi ni Jeyo? "Babantayan ko 'yung erpat ko." Si Jeyo pala 'yung binabantayan.
+j1 | [flat, certain] Milyon ang nanonood kay Jeyo. Iilan lang 'yung nagbabantay.
+j2 | [flat, faster] 'Yung nanonood, lilipat 'pag evicted na. 'Yung nagbabantay? Nasa labas, naghihintay.
+j3 | [to viewer] Sino'ng laging una sa story views mo?
+j4 | [quiet] Hindi 'yan nanonood.
+k1 | [to viewer] O, kayo na magsabi. Si Jeyo: FAVORITE ni Kuya... o DESERVE niya? Isang word lang.
+k2 | [reading] "Anak, kumain ka na?"
+k3 | [flustered] CUT! CUT! Personal 'to!

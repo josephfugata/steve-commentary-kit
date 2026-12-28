@@ -1,0 +1,32 @@
+# Rebuildable: tools/setup.sh and the render make them again
+node_modules
+.venv
+__pycache__/
+*.pyc
+.DS_Store
+out/*
+!out/.gitkeep
+public/frames/*
+!public/frames/.gitkeep
+
+# Voices are personal. Never publish a recording of anyone's voice
+vo/raw/*
+!vo/raw/.gitkeep
+public/vo/*
+!public/vo/.gitkeep
+
+# Keys and personal settings
+.env
+.env.*
+my.json
+.claude/settings.local.json
+
+# Episodes, their transcripts' working files and comments stay on this computer
+drop-here/*
+!drop-here/.gitkeep
+episodes/**/media/
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.info.json

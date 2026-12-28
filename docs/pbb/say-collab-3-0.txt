@@ -1,0 +1,22 @@
+# How each housemate's name is said on Collab 3.0. name | what the voice gets | how it sounds | heard from (official PBB clips, Whisper given no name hints)
+# voice_text.py uses it, script_check.py fails on a housemate who isn't here. Captions keep the real spelling. Last column "listen" = less sure, check the take twice.
+Jeo | Jeyo | JE-yo, never "Jo" | himself (Day 1, twice), Kuya and a housemate (Day 61), the narrator (Day 59); sound measured
+Gehlee | Jelly | JEL-ly | herself (Day 1, twice); her official Korean spelling is also "jelly"
+Mikee | Mikey | MAY-ki, not "Mi-ki" | herself (Day 1), the narrator (Day 59); sound measured
+Lans | Lance | LANS | self-introduction (Day 1, twice), the narrator (Day 59)
+Bela | Bella | BE-la | herself (Day 1, twice)
+Winwyn | Winwin | WIN-win | herself (Day 1, twice)
+Yza | Iza | I-za, not "Ay-za" | Kuya (Day 31)
+Ahtisa | Atisa | a-TI-sa | herself and the hosts (Day 58), the narrator (Day 61)
+Lorelaine | Loreleyn | LO-re-leyn | herself and a host (Day 23), listen
+Race | Race | like the English word | Kuya (Day 31), the captions
+Allen | Allen | A-len | himself (Day 23)
+Anthony | Anthony | English | himself (Day 1)
+Nathan | Nathan | NEY-tan, English | himself (Day 1)
+Primo | Primo | PRI-mo | himself (Day 1)
+Eugene | Eugene | YU-jin, English | Kuya (Day 31)
+Lexi | Lexi | LEK-si | Kuya (Day 31)
+Victoria | Victoria | as spelled | Kuya (Day 31)
+Andre | Andre | AN-drey | himself and the hosts (Day 58)
+Daniela | Daniela | as spelled | herself (Day 23)
+Ronnie | Ronnie | RO-ni | himself (Day 23)

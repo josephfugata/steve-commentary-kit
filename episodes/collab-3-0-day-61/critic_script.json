@@ -1,0 +1,19 @@
+{
+ "sha": "aa69252b63f8a98a",
+ "verdict": "PASS",
+ "scores": {
+  "steve_is_star": 8,
+  "maangas_delivery": 8,
+  "mind_wanders": 8,
+  "beyond_pbb": 8,
+  "resonates": 8,
+  "camera_and_cuts": 8,
+  "pacing": 8,
+  "facts_and_theories": 9,
+  "takes_you_somewhere": 9,
+  "natural_taglish": 8
+ },
+ "fixes": [
+  "Recording note, a3: leave a full beat after CUT before 'Si Jeo 'yan', or the added words soften the cold stop."
+ ]
+}
