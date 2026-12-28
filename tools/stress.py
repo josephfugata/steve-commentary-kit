@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """tools/stress.py FILE START END : loudness and pitch every 40 ms, to see which syllable of a word is stressed (a transcript can't tell KA-ya from ka-YA)."""
 import subprocess, sys, numpy as np
+import oskit   # Mac and Windows
 f, a, b = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
 x = np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-ss',str(a),'-t',str(b-a),'-i',f,'-ac','1','-ar','16000','-f','f32le','-'], capture_output=True, check=True).stdout, np.float32)
 for i in range(0, len(x) - 640, 640):

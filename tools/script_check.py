@@ -1,5 +1,6 @@
 # python3 tools/script_check.py NAME -> scripts/NAME.txt to docs/scripts/NAME.md, plus counts. Exit 1 when the Taglish is off or the episode brief is missing.
 import os,re,sys
+import oskit   # Mac and Windows
 if len(sys.argv)!=2: sys.exit("usage: python3 tools/script_check.py NAME   (reads scripts/NAME.txt)")
 N=sys.argv[1]
 # formal words nobody says on a couch: word -> what a friend would say

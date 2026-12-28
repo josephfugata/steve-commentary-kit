@@ -2,6 +2,7 @@
 """Timeline: python3 tools/plan.py EP -> src/EP/plan.json (every time in the video) and frames.json (which episode frames to cut).
 Reads src/EP/timeline.py (the order of the video) and len.json + words.json (the voice). Run it again after every new take."""
 import json, re, sys
+import oskit   # Mac and Windows
 E = f'src/{sys.argv[1]}' if len(sys.argv) == 2 else sys.exit(__doc__)
 L = json.load(open(f'{E}/len.json')); W = json.load(open(f'{E}/words.json'))
 t = 0.0; segs, snd, caps, vo, marks, shots = [], [], [], {}, {}, []; fr = lambda x: round(x * 30) / 30

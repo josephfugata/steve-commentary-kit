@@ -2,7 +2,7 @@
 """Word times and mouth shapes for Steve's treated takes: .venv/bin/python tools/voice_words.py <script name> <EP> [out folder, src/EP]
 Captions keep the script's own spelling; large Whisper only gives the times. -> <out>/words.json, mouth.json, len.json"""
 import difflib, json, re, subprocess, sys, unicodedata
-import numpy as np
+import numpy as np, oskit
 if len(sys.argv) < 3: sys.exit(__doc__)
 name, pre = sys.argv[1:3]; out = sys.argv[3] if len(sys.argv) > 3 else f'src/{pre}'
 norm = lambda w: re.sub(r'[^a-z0-9]', '', unicodedata.normalize('NFD', w.lower()))
@@ -12,7 +12,7 @@ for l in open(f'scripts/{name}.txt', encoding='utf8'):
     if len(p) >= 3 and re.fullmatch(r'[a-z]\d+', p[0]): lines[p[0]] = re.sub(r'\[[^\]]*\]', '', p[1]).split()
 from faster_whisper import WhisperModel
 try: m = WhisperModel('large-v3', device='cpu', compute_type='int8', cpu_threads=4, local_files_only=True)
-except Exception: sys.exit('the large Whisper model is not on this Mac. Ask for a yes to download it (about 3 GB), then: bash tools/setup.sh --whisper large')
+except Exception: sys.exit('the large Whisper model is not on this computer. Ask for a yes to download it (about 3 GB), then: bash tools/setup.sh --whisper large')
 # all lines in one file with gaps: one pass costs far less than 26
 pcm, offs, t = [], {}, 0.0
 for i in lines:

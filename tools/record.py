@@ -6,9 +6,10 @@
   add --only a1,b2 for some lines
 The voice comes from my.json (copy my.example.json). engine "elevenlabs": key in .env, typed there by the person. engine "files": the person records each line themself
 and drops the files in vo/raw as EP_a1.m4a (mp3, wav, m4a). A recorded line is never made twice; a failed line stops the run and is never retried by itself."""
-import fcntl, json, os, re, subprocess, sys, urllib.error, urllib.request
+import json, os, re, subprocess, sys, urllib.error, urllib.request
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; RAW = R/"vo/raw"; av = sys.argv[1:]
+import oskit
+R = oskit.R; RAW = R/"vo/raw"; av = sys.argv[1:]
 def opt(k):
     if k not in av: return None
     i = av.index(k); v = av[i+1] if i+1 < len(av) else sys.exit(f"{k} needs a value"); del av[i:i+2]; return v
@@ -19,8 +20,8 @@ def ok(*a): return subprocess.run([sys.executable, *a], cwd=R, capture_output=Tr
 c = ok("tools/script_check.py", name)   # also refreshes the voice text
 if c.returncode: sys.exit(c.stdout[-900:] + c.stderr[-300:] + "\nthe script check fails: fix it first")
 if not draft and ok("tools/critic_gate.py", name, "script").returncode: sys.exit(f"no real voice before the critic's pass: python3 tools/critic_gate.py {name} script")
-RAW.mkdir(parents=True, exist_ok=True); lock = open(RAW/".recording.lock", "w")
-try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+RAW.mkdir(parents=True, exist_ok=True); 
+try: lock = oskit.lock(RAW/".recording.lock")
 except OSError: sys.exit("another recording is running: one at a time")
 mark = RAW/f"{ep}_engine.txt"; was = mark.read_text().strip() if mark.exists() else ""
 takes = lambda i: [f for f in RAW.glob(f"{ep}_{i}.*") if f.suffix.lower() in (".mp3", ".wav", ".m4a", ".aac", ".flac")]
@@ -33,10 +34,9 @@ v = json.loads((R/"my.json").read_text()).get("voice", {}) if (R/"my.json").exis
 cost = sum(len(t) for _, t in todo); print(f"{len(rows)} lines, {len(todo)} to record, {cost} characters")
 if draft:
     if was not in ("", "draft") or (not was and any(takes(i) for i, _ in rows)): sys.exit("real takes are already here: a draft would mix with them")
-    have = subprocess.run(["say", "-v", "?"], capture_output=True, text=True).stdout; who = "Damayanti" if "Damayanti" in have else None   # the Indonesian voice reads Tagalog vowels best
     mark.write_text("draft")
     for i, t in todo:
-        a = RAW/f"{ep}_{i}.aiff"; subprocess.run(["say", *(["-v", who] if who else []), "-o", str(a), re.sub(r"\[.*?\]", "", t).strip()], check=True)
+        a = RAW/f"{ep}_{i}.say.wav"; oskit.speak(re.sub(r"\[.*?\]", "", t).strip(), a)
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(a), "-b:a", "128k", str(RAW/f"{ep}_{i}.mp3")], check=True); a.unlink()
     print("draft voice ready: timing only, the final render refuses it"); sys.exit()
 if not v: sys.exit("no voice chosen yet: copy my.example.json to my.json. Ask the person which voice Steve should have (see CLAUDE.md)")

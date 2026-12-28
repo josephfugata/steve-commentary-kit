@@ -3,7 +3,7 @@ import {rmSync} from 'node:fs'; import {bundle} from '@remotion/bundler'; import
 import {spawnSync} from 'node:child_process'; import fs from 'node:fs';
 const [id, out, ...ts] = process.argv.slice(2);
 fs.mkdirSync(out, {recursive: true}); for (const f of fs.readdirSync(out)) if (/^(s_|sheet_).*jpg$/.test(f)) fs.unlinkSync(`${out}/${f}`);
-const serveUrl = await bundle({entryPoint: 'src/index.ts', symlinkPublicDir: true}); const b = await openBrowser('chrome');
+const serveUrl = await bundle({entryPoint: 'src/index.ts', symlinkPublicDir: process.platform !== 'win32'}); const b = await openBrowser('chrome');
 const q = ts.map(Number), names = q.map((s, i) => `${out}/s_${String(i).padStart(3, '0')}.jpg`);
 try { const composition = await selectComposition({serveUrl, id, puppeteerInstance: b}); let k = 0;
   const go = async () => { while (k < q.length) { const i = k++; await renderStill({serveUrl, composition, frame: Math.round(q[i] * 30), output: names[i], imageFormat: 'jpeg', jpegQuality: +(process.env.Q ?? 80), scale: +(process.env.SCALE ?? 1 / 3), puppeteerInstance: b}); } };

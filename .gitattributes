@@ -1,0 +1,9 @@
+# The same line ends on every computer: Windows ones break the shell tools and the critic's fingerprint
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.pdf binary
+*.mp3 binary
+*.wav binary
+*.ttf binary
+*.woff2 binary

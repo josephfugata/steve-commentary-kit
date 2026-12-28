@@ -2,10 +2,10 @@
 """Hear the mix the way a viewer does: .venv/bin/python tools/listen_back.py EP [sound file, out/mix.wav] -> out/EP_heard.txt
 Transcribes 25 seconds at a time (a long run can silently skip a stretch) and lists every line of Steve and the housemates whose words were not heard. Needs the large speech model."""
 import difflib, json, re, subprocess, sys, unicodedata
-import numpy as np
+import numpy as np, oskit
 if len(sys.argv) < 2: sys.exit(__doc__)
 ep = sys.argv[1]; f = sys.argv[2] if len(sys.argv) > 2 else 'out/mix.wav'; P = json.load(open(f'src/{ep}/plan.json')); W = json.load(open(f'src/{ep}/words.json'))
-if subprocess.run(['bash', 'tools/preflight.sh', 'listen back', '--wait', '9']).returncode: sys.exit(1)
+if subprocess.run([oskit.BASH, 'tools/preflight.sh', 'listen back', '--wait', '9']).returncode: sys.exit(1)
 from faster_whisper import WhisperModel
 try: m = WhisperModel('large-v3', device='cpu', compute_type='int8', cpu_threads=4, local_files_only=True)
 except Exception: sys.exit('the large speech model is not here: bash tools/setup.sh --whisper large (about 3 GB, ask first)')

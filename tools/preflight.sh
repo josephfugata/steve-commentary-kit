@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Preflight before ANY resource-intensive job (render, whisper, ffmpeg batch, stills batch). One heavy job at a time.
-# The limits were tuned on an 8 GB Apple M1 and are safe on anything bigger. macOS only.
+# The limits were tuned on an 8 GB Apple M1 and are safe on anything bigger. On Windows tools/preflight.ps1 does the measuring.
 #
 #   bash tools/preflight.sh "<what is about to run>" || exit 1     -> prints the device state; exit 1 = do not start
 #   NEVER pipe it (`preflight | tail` hides the exit code: that let a job run past a BLOCK).
@@ -19,6 +19,7 @@ if [ "${2:-}" = --wait ]; then
   done
   echo "preflight: gave up after ${3:-15} minutes"
 fi
+case "$(uname)" in MINGW*|MSYS*|CYGWIN*) powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$(dirname "$0")/preflight.ps1")" "$JOB"; exit $?;; esac
 ok=1
 say() { printf '%s\n' "$*"; }
 

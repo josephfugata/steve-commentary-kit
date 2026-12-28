@@ -3,17 +3,15 @@
   python3 tools/read_episode.py drop-here/FILE [--name NAME] [--model turbo|large] [--lang tl] [--every 5] [--part 300] [--wait MINUTES]
   python3 tools/read_episode.py drop-here/FILE --compare 12:30   -> 2 minutes from there with both models, side by side
 Makes episodes/NAME/: info.json, transcript.txt, transcript.json, and media/sheets/*.png (media/ never goes to git).
-Exit: 0 done, 1 the Mac is busy (preflight BLOCK) or a step failed, 2 the file is missing, broken or a different episode."""
-import argparse, array, fcntl, json, math, os, re, subprocess, sys, time, wave
+Exit: 0 done, 1 the computer is busy (preflight BLOCK) or a step failed, 2 the file is missing, broken or a different episode."""
+import argparse, array, json, math, os, re, subprocess, sys, time, wave
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent
-PY = Path(os.environ.get("KIT_PY", R/".venv"))/"bin/python"   # the Python that has faster-whisper (tools/setup.sh makes it)
+from oskit import BASH, FONT, NICE, PY, R, awake, lock as hold
 MODELS = {"turbo": "deepdml/faster-whisper-large-v3-turbo-ct2", "large": "large-v3"}
-FONT = "/System/Library/Fonts/Supplemental/Arial.ttf"
 COLS, ROWS = 4, 6
 
 def sh(*a): return subprocess.run([str(x) for x in a], capture_output=True, text=True)
-def ff(*a): return sh("nice", "-n", "10", "ffmpeg", "-nostdin", "-hide_banner", "-threads", "2", *a)
+def ff(*a): return sh(*NICE, "ffmpeg", "-nostdin", "-hide_banner", "-threads", "2", *a)
 def die(msg, code=1): print("STOP: " + msg, flush=True); sys.exit(code)
 def hms(t): t = int(t); return f"{t//3600}:{t//60%60:02d}:{t%60:02d}"
 def save(p, text):   # never leaves a half-written file behind
@@ -21,8 +19,8 @@ def save(p, text):   # never leaves a half-written file behind
 def dump(p, o): save(p, json.dumps(o, ensure_ascii=False, indent=1))
 
 def preflight(job, wait=0):
-    a = ["bash", str(R/"tools/preflight.sh"), job] + (["--wait", str(wait)] if wait else [])
-    if subprocess.run(a).returncode: die("the Mac is busy, see BLOCK above. Finished parts are saved; run the same command later.")
+    a = [BASH, str(R/"tools/preflight.sh"), job] + (["--wait", str(wait)] if wait else [])
+    if subprocess.run(a).returncode: die("the computer is busy, see BLOCK above. Finished parts are saved; run the same command later.")
 
 def probe(f):
     if not f.is_file(): die(f"no such file: {f}", 2)
@@ -73,9 +71,9 @@ def worker(wav, start, end, model, lang, out, names=""):   # runs in PY, one par
 
 def transcribe(wav, a, b, model, lang, out, names=""):
     hub = Path(os.environ.get("HF_HOME", Path.home()/".cache/huggingface"))/"hub"; repo = MODELS[model] if "/" in MODELS[model] else "Systran/faster-whisper-"+MODELS[model]
-    if not (hub/("models--"+repo.replace("/", "--"))).exists(): die(f"the Whisper model {repo} is not on this Mac. Ask for a yes to download it (large is about 3 GB), then: bash tools/setup.sh --whisper {model}")
-    env = dict(os.environ, HF_HUB_OFFLINE="1")   # only models already on this Mac; never download
-    p = subprocess.run(["nice", "-n", "10", str(PY), __file__, "--worker", str(wav), str(a), str(b), model, lang, str(out), names], env=env, capture_output=True, text=True)
+    if not (hub/("models--"+repo.replace("/", "--"))).exists(): die(f"the Whisper model {repo} is not on this computer. Ask for a yes to download it (large is about 3 GB), then: bash tools/setup.sh --whisper {model}")
+    env = dict(os.environ, HF_HUB_OFFLINE="1")   # only models already on this computer; never download
+    p = subprocess.run([*NICE, str(PY), __file__, "--worker", str(wav), str(a), str(b), model, lang, str(out), names], env=env, capture_output=True, text=True)
     if p.returncode or not out.exists(): die(f"transcribing {hms(a)} failed: {p.stderr.strip()[-400:]}")
 
 def lines(segs): return "\n".join(f"[{hms(s['start'])}] {s['text']}{'  (?)' if s['sure'] < .5 else ''}" for s in segs) + "\n"
@@ -100,7 +98,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("file", type=Path); ap.add_argument("--name"); ap.add_argument("--model", choices=MODELS, default="large")   # large hears Taglish better: turbo repeats and invents lines
     ap.add_argument("--lang", default="tl"); ap.add_argument("--every", type=int, default=5); ap.add_argument("--part", type=int, default=300)
-    ap.add_argument("--compare", metavar="TIME"); ap.add_argument("--wait", type=int, default=0, help="minutes to wait for a busy Mac"); a = ap.parse_args()
+    ap.add_argument("--compare", metavar="TIME"); ap.add_argument("--wait", type=int, default=0, help="minutes to wait for a busy computer"); a = ap.parse_args()
     if a.every < 1 or a.part < 20: die("--every must be at least 1 and --part at least 20", 2)
     info = probe(a.file)
     name = re.sub(r"[^a-z0-9]+", "-", (a.name or a.file.stem).lower()).strip("-") or "episode"
@@ -109,10 +107,9 @@ def main():
     if old and (old["file"], old["bytes"]) != (info["file"], info["bytes"]): die(f"episodes/{name} belongs to another file ({old['file']}). Give this one its own --name", 2)
     preflight(f"read episode {name}", a.wait)
     (M/"sheets").mkdir(parents=True, exist_ok=True)
-    lock = open(M/"lock", "w")
-    try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    try: lock = hold(M/"lock")
     except OSError: die("this episode is already being read in another window")
-    subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])   # the Mac stays awake until this ends
+    awake()
     t0 = time.time(); dur = info["seconds"]
     info["fps_real"] = old.get("fps_real") or real_fps(a.file, dur, info["fps_label"])
     dump(D/"info.json", info)

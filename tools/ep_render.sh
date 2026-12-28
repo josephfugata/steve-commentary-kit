@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tools/ep_render.sh COMPOSITION EP [from-to ...]   (example: Day61r d61r)  picture in 750-frame parts (out/<ep>_seg), then join. With ranges: only the parts those frames touch.
-C=$1; E=$2; shift 2
+. tools/env.sh; C=$1; E=$2; shift 2
 # a full render needs the critic's pass. Parts are allowed, as drafts for the critic
 FULL=$([ $# -eq 0 ] && echo 1 || echo 0)
 if [ $FULL = 1 ]; then python3 tools/critic_gate.py "$(cat src/$E/episode.txt)" video $E || exit 1; fi
@@ -13,6 +13,6 @@ P
 )
 # parts of an older, longer version must not be joined; a full render starts clean
 if [ $FULL = 1 ]; then rm -f out/${E}_seg/*.mp4; fi; for f in out/${E}_seg/*.mp4; do [ -e "$f" ] && [ "$((10#$(basename "$f" .mp4)))" -ge "$N" ] && rm -f "$f"; done
-GL=angle CRF=18 COMP=$C OUT=out/${E}_seg nice -n 10 node tools/segments.mjs $P || exit 1
+GL=angle CRF=18 COMP=$C OUT=out/${E}_seg $NICE node tools/segments.mjs $P || exit 1
 for f in out/${E}_seg/*.mp4; do echo "file '$(basename $f)'"; done > out/${E}_seg/list.txt
 ffmpeg -nostdin -v error -y -f concat -i out/${E}_seg/list.txt -c copy out/${E}_picture.mp4 && ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets,width,height,r_frame_rate -of csv=p=0 out/${E}_picture.mp4; echo "planned frames $N"

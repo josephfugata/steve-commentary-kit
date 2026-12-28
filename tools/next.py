@@ -2,10 +2,11 @@
 """Where things stand and what comes next: python3 tools/next.py [NAME]. Reads only, changes nothing. Runs by itself when Claude Code opens this folder."""
 import json, re, subprocess, sys
 from pathlib import Path
-R = Path(__file__).resolve().parent.parent; run = lambda *a: subprocess.run(a, cwd=R, capture_output=True, text=True)
-s = run("bash", "tools/setup.sh", "--check"); miss = [l[9:] for l in s.stdout.splitlines() if l.startswith("MISSING")]
+import oskit
+R = oskit.R; run = lambda *a: subprocess.run(a, cwd=R, capture_output=True, text=True)
+s = run(oskit.BASH, "tools/setup.sh", "--check"); miss = [l[9:] for l in s.stdout.splitlines() if l.startswith("MISSING")]
 print("STEVE COMMENTARY KIT. Guide: CLAUDE.md\n\nSOFTWARE:", "ready" if not miss else "missing\n  - " + "\n  - ".join(miss)); ask = []
-if miss: ask.append("May I install what is missing? (bash tools/setup.sh, about 1 GB in this folder, plus Homebrew programs)")
+if miss: ask.append("May I install what is missing? (bash tools/setup.sh, about 1 GB in this folder, plus free programs)")
 if "later    speech" in s.stdout: ask.append("May I download the speech model? (bash tools/setup.sh --whisper large, about 3 GB)"); print("SPEECH MODEL: not here yet")
 try: v = json.loads((R/"my.json").read_text()).get("voice", {})
 except (OSError, ValueError): v = {}

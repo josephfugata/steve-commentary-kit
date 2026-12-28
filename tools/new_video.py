@@ -3,6 +3,7 @@
 Makes src/EP/: the kit (lib.tsx, Kit.tsx, Shots.tsx), timeline.py with every line and clip of the script in order, an empty Scenes.tsx, sfx.py, and estimated word times,
 so stills can be drawn before any voice exists. Every shot shows a draft card until it has its own drawing. Adds the video to Remotion. Never overwrites."""
 import json, re, shutil, subprocess, sys
+import oskit   # Mac and Windows
 from pathlib import Path
 if len(sys.argv) != 3 or not re.fullmatch(r"[a-z]\w*", sys.argv[2]): sys.exit(__doc__)
 name, ep = sys.argv[1:]; R = Path(__file__).resolve().parent.parent; D = R/"src"/ep; comp = ep[0].upper() + ep[1:]

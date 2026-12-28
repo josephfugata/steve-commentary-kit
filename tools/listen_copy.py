@@ -3,6 +3,7 @@
 The line's pace tag sets both: FAST 1.2x and short pauses, SLOW and STILL at the natural speed with their pauses kept. No tag = 1.15x.
   python3 tools/listen_copy.py NAME PREFIX     -> public/vo/PREFIX_<id>.wav and out/PREFIX_voice.mp3 (0.7 s between lines, 1.4 s between scenes)"""
 import re, subprocess, sys, wave
+import oskit   # Mac and Windows
 from pathlib import Path
 R = Path(__file__).resolve().parent.parent; name, pre = sys.argv[1:3]
 AF = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.06,areverse,silenceremove=stop_periods=-1:stop_duration=0.28:stop_threshold=-42dB:stop_silence=0.28,atempo=1.15,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000'

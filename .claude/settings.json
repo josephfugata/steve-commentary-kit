@@ -1,7 +1,7 @@
 {
   "hooks": {
     "SessionStart": [
-      {"hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/next.py\""}]}
+      {"hooks": [{"type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/tools/start.sh\""}]}
     ]
   }
 }

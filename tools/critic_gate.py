@@ -5,11 +5,12 @@
   add --sha to print the fingerprint the critic must write, --counts to skip the critic's file
 Script lines carry tags in {} in the action column: WHATIF REALIZE THINK ANALOGY FACT THEORY, one pace FAST MID SLOW STILL, and cam:<move>. Clips are written CLIP(6s), the one big moment CLIP(14s big)."""
 import hashlib, json, os, re, sys
+import oskit   # Mac and Windows
 a = [x for x in sys.argv[1:] if x[:2] != '--']; flag = {x for x in sys.argv[1:] if x[:2] == '--'}
 if len(a) < 2 or a[1] not in ('script', 'video') or (a[1] == 'video' and len(a) < 3): sys.exit(__doc__)
 N, mode = a[:2]; txt = open(f'scripts/{N}.txt').read(); h = hashlib.sha256(txt.encode())
 if mode == 'video':
-    for f in ('plan.json', 'Scenes.tsx', 'Shots.tsx', 'Kit.tsx', 'lib.tsx'): h.update(open(f'src/{a[2]}/{f}', 'rb').read())
+    for f in ('plan.json', 'Scenes.tsx', 'Shots.tsx', 'Kit.tsx', 'lib.tsx'): h.update(open(f'src/{a[2]}/{f}', 'rb').read().replace(b'\r\n', b'\n'))
 sha = h.hexdigest()[:16]
 if '--sha' in flag: print(sha); sys.exit()
 bad = []; rows = []; clips = []

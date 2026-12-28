@@ -4,6 +4,7 @@
   python3 tools/voice_text.py --test    -> check the rules
 Without it the voice read "24 hours" as "dalawampu't apat na hours". The script and the captions keep the normal spelling."""
 import re, sys
+import oskit   # Mac and Windows
 from pathlib import Path
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "- - twenty thirty forty fifty sixty seventy eighty ninety".split()

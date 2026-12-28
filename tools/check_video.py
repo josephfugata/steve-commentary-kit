@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check a finished video: python3 tools/check_video.py out/NAME.mp4 -> size, frame rate, sound, loudness, peak, silences. Exit 1 on a fault."""
 import json, re, subprocess, sys
+import oskit   # Mac and Windows
 if len(sys.argv) != 2: sys.exit(__doc__)
 f = sys.argv[1]; run = lambda *a: subprocess.run(a, capture_output=True, text=True); bad = []
 info = json.loads(run("ffprobe", "-v", "error", "-show_streams", "-of", "json", f).stdout or "{}").get("streams", [])

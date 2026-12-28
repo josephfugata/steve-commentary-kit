@@ -2,6 +2,7 @@
 """Cut only the episode frames a video uses: python3 tools/frames.py EP. Reads src/EP/frames.json and source.json.
 -> public/frames/<episode file name>/f000123.jpg (1600x900) and b000123.jpg (small and blurred, for backgrounds). Skips what is there."""
 import json, os, subprocess, sys, time
+import oskit   # Mac and Windows
 E = f'src/{sys.argv[1]}' if len(sys.argv) == 2 else sys.exit(__doc__)
 need = json.load(open(f'{E}/frames.json')); J = json.load(open(f'{E}/source.json')); F = J['file']; T = time.time()
 for d, fs in need.items():

@@ -3,7 +3,7 @@
 Voice first. The housemates' own sound at one steady level. Sounds on their action, music under everything, both dipping under words.
 Checks: each of Steve's words 10 dB clear; no 0.6 s below -45 dB unless listed in QUIET; sounds per 10 s outside protected clips."""
 import glob, importlib.util, json, subprocess, sys, wave
-import numpy as np
+import numpy as np, oskit
 ep = sys.argv[1] if len(sys.argv) == 2 else sys.exit(__doc__); SR = 48000; P = json.load(open(f'src/{ep}/plan.json')); W = json.load(open(f'src/{ep}/words.json')); N = int(P['dur'] * SR); M = P['marks']; F = json.load(open(f'src/{ep}/source.json'))['file']
 def at(i, q, n=0): return P['vo'][i] + [w for w in W[i] if ''.join(c for c in w[2].lower() if c.isalnum()).startswith(q)][n][0]
 def load(f, *pre, a='anull'):

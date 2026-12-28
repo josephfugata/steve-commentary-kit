@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Get a full episode from the official PBB channel (youtube.com/@PBBabscbn) into drop-here/.
   python3 tools/get_episode.py --list          -> the latest full episodes with length, views and what is already here
-  python3 tools/get_episode.py [--day 54]      -> download the newest one, or that day (--wait MINUTES waits for a busy Mac)
+  python3 tools/get_episode.py [--day 54]      -> download the newest one, or that day (--wait MINUTES waits for a busy computer)
   python3 tools/get_episode.py --day 60 --captions   -> only YouTube's own Filipino captions with times, no video: for studying the story so far
 Also saves episodes/NAME/source.json (title, link, date, views, for credit) and media/comments.txt (top comments, no names).
 Stopped halfway, the same command carries on. Then: python3 tools/read_episode.py drop-here/NAME.mp4"""
