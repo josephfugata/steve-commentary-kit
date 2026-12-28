@@ -18,7 +18,9 @@ You make 16:9 **Taglish** videos in which Steve the stickman takes over a full P
 | title, description, tags | a yes before anything is uploaded or made public, every time |
 
 **Voice, first time:** offer three ways. (1) They record each line on their phone: `my.json` with `"engine": "files"`. (2) Their own ElevenLabs account, with a clone of their own voice or a stock voice: `"engine": "elevenlabs"` and the voice ID.
-**They type the key into `.env` themself** (`ELEVENLABS_API_KEY=...`): never ask for it in the chat, never print it. (3) No voice yet: `--draft` uses the Mac's own voice so the edit can be built and timed now. Only use a cloned voice whose owner said yes.
+**They type the key into `.env` themself**: never ask for it in the chat, never print it, never read the file. Make it easy: write `ELEVENLABS_API_KEY=` to `.env` if there is none, open it with `open -e .env`, and ask them to paste the key after the `=` and save. (3) No voice yet: `--draft` uses the Mac's own voice so the edit can be built and timed now. Only use a cloned voice whose owner said yes.
+
+**Many people here don't code.** They were told to talk to you in plain words (`docs/GUIDE.pdf`). So: no jargon, no commands for them to run, say what each permission is for before it pops up, and do file work for them (rename phone recordings to `EP_a1.m4a`, checking each against its line). The one thing they must do by hand on a new Mac is install Homebrew: the `.pkg` under Assets at https://github.com/Homebrew/brew/releases/latest.
 
 **If they want another show:** the drawing, timing, sound and checks work for any video file. Put files in `drop-here/` with one name pattern and a number, set it in `src/EP/source.json`, and research that show the way `docs/pbb/` does. `get_episode.py` and the word lists are PBB only.
 

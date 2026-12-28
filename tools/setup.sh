@@ -8,6 +8,7 @@ set -uo pipefail; cd "$(dirname "$0")/.."
 CHECK=; MEDIA=; WHISPER=; while [ $# -gt 0 ]; do case $1 in --check) CHECK=1;; --media) MEDIA=${2:?which video, e.g. d61r}; shift;; --whisper) WHISPER=${2:?large or turbo}; shift;; *) sed -n 2,6p "$0"; exit 2;; esac; shift; done
 [ "$(uname)" = Darwin ] || { echo "MISSING  a Mac: the load check and the draft voice use macOS tools"; exit 1; }
 mkdir -p out drop-here public/frames public/vo vo/raw
+if ! command -v brew >/dev/null; then for b in /opt/homebrew/bin /usr/local/bin; do [ -x "$b/brew" ] && { PATH="$b:$PATH"; echo "note     Homebrew is here but this window can't see it yet: quit the Claude app (or Terminal) and open it again when setup is done"; break; }; done; fi
 bad=0; ok() { echo "ok       $*"; }; miss() { echo "MISSING  $*"; bad=1; }
 need() { # command, brew package
   command -v "$1" >/dev/null && { ok "$1"; return; }
