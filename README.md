@@ -30,7 +30,7 @@ Claude checks what your computer is missing, then asks which episode you want, w
 
 | | |
 |---|---|
-| **Computer** | **Mac** with an Apple chip (M1 or newer) and macOS 15 or newer, or **Windows 11** (64-bit, x64). 8 GB of memory or more |
+| **Computer** | **Mac** with an Apple chip (M1 or newer) and macOS 15 or newer, or **Windows 11** (64-bit, x64). 8 GB of memory or more. Without a good graphics chip the final render can take over an hour |
 | **Space** | 20 GB free. The tools, the speech model and the episodes take about 10 GB, and heavy work stops when less than 10 GB is left |
 | **Claude** | A plan that includes Claude Code |
 | **Steve's voice** | Record the lines yourself, or use your own [ElevenLabs](https://elevenlabs.io) account. A free computer voice works for drafts, but not for the final video |
