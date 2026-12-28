@@ -15,5 +15,6 @@ s = open('src/d61r/sfx.py').read(); have = {os.path.splitext(os.path.basename(f)
 used = set(re.findall(r"cut\([^()]*?'[\w]+', '([\w-]+)'", s)) | set(re.findall(r"\), '([\w-]+)', -", s)) | set(re.findall(r"\], '([\w-]+)', -", s)) | set(re.findall(r"\('([\w-]+)', S\[", s))
 sys.exit(f'missing: {used - have}, not in SOUNDS.md: {have ^ doc}' if used - have or have ^ doc else 0)
 P
+t "contact sheets show the time" bash -c '. tools/env.sh; ffmpeg -nostdin -v error -y -f lavfi -i testsrc2=s=640x360:d=4 "$0/a.mp4" && bash tools/sheets.sh "$0/a.mp4" "$0/s" 2 && test -s "$0/s/sheet_001.jpg"' "$T"
 if ls public/frames/collab-3-0-day-61/*.jpg >/dev/null 2>&1; then t "Remotion draws stills" bash -c 'bash tools/ep_stills.sh Day61r out/selftest 21 60 163.2 && test -s out/selftest/sheet_0.jpg'; else echo "skip  stills: the example's episodes are not here"; fi
 [ $bad = 0 ] && echo "SELF TEST: PASS" || { echo "SELF TEST: FAIL"; exit 1; }

@@ -23,7 +23,7 @@ def episodes(n):
         i, d, v, t = l.split("\t", 3); m = FULL.search(t); d = float(d) if d != "NA" else 0
         if m and (d > 1200 or not d): out.append(dict(id=i, seconds=d, views=int(v) if v.isdigit() else 0, title=t, season=re.sub(r"\s*Edition", "", m[1]), day=int(m[2]), aired=m[3],
                               name=re.sub(r"[^a-z0-9]+", "-", (re.sub(r"\s*Edition", "", m[1]) + f" day {m[2]}").lower()).strip("-")))
-    if not out: die("no full episodes found on the channel page. " + r.stderr.strip()[-300:])
+    if not out: die("no full episodes found on the channel page. YouTube may not show them in this country: check the channel in a browser. Any episode file the person has can go into drop-here/ instead. " + r.stderr.strip()[-300:])
     return out
 
 def captions(url, out):

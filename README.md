@@ -76,6 +76,8 @@ A finished video of 3 minutes 44 seconds with 107 shots, about a housemate whose
 
 **Where do I put my ElevenLabs key?** In a file named `.env` in this folder. Never put it in the chat. Git ignores that file, along with your recordings and episodes.
 
+**It finds no episodes.** YouTube doesn't show the full episodes in every country: a test from the United States found none. If you have an episode file, put it in `drop-here/` and tell Claude.
+
 **It says BLOCK.** The computer is too busy, too full or low on battery for heavy work. The message says which. Plug it in, close other apps or free some space, then try again.
 
 **How do I check that everything works?** Run `bash tools/selftest.sh`, or ask Claude to test the kit.

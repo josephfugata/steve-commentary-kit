@@ -6,7 +6,7 @@ Makes episodes/NAME/: info.json, transcript.txt, transcript.json, and media/shee
 Exit: 0 done, 1 the computer is busy (preflight BLOCK) or a step failed, 2 the file is missing, broken or a different episode."""
 import argparse, array, json, math, os, re, subprocess, sys, time, wave
 from pathlib import Path
-from oskit import BASH, FONT, NICE, PY, R, awake, lock as hold
+from oskit import BASH, NICE, PY, R, awake, lock as hold
 MODELS = {"turbo": "deepdml/faster-whisper-large-v3-turbo-ct2", "large": "large-v3"}
 COLS, ROWS = 4, 6
 
@@ -85,10 +85,8 @@ def sheets(f, dur, every, out):
         if p.exists(): continue
         t = out/"part.tmp.png"
         # the label is the frame's own time, so it stays right even when the spacing drifts by a frame
-        vf = (f"select='isnan(prev_t)+gt(floor(t/{every}+.001),floor(prev_t/{every}+.001))',scale=384:216:force_original_aspect_ratio=decrease,"
-              f"pad=384:216:-1:-1,drawtext=fontfile={FONT}:text='%{{pts\\:hms\\:{s}}}':x=6:y=6:fontsize=24:fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=4,"
-              f"tile={COLS}x{ROWS}:padding=2")
-        r = ff("-v", "error", "-ss", s, "-t", min(span, dur-s), "-i", f, "-map", "0:v:0", "-vf", vf, "-fps_mode", "passthrough", "-frames:v", "1", "-update", "1", "-y", t)
+        vf = (f"select='isnan(prev_t)+gt(floor(t/{every}+.001),floor(prev_t/{every}+.001))',scale=384:216:force_original_aspect_ratio=decrease,pad=384:216:-1:-1")
+        r = sh(*NICE, PY, R/"tools/sheet.py", f, t, "--vf", vf, "--start", s, "--span", min(span, dur-s), "--tile", f"{COLS}x{ROWS}")
         if r.returncode or not t.exists(): die(f"contact sheet {i+1} failed: {r.stderr.strip()[-300:]}")
         os.replace(t, p); made += 1
         if made % 5 == 0: print(f"  sheet {i+1} of {n}", flush=True)

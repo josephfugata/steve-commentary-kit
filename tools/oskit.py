@@ -5,7 +5,7 @@ R = Path(__file__).resolve().parent.parent; WIN = os.name == "nt"
 if WIN and not sys.flags.utf8_mode:   # Windows would read Tagalog text in an old encoding: start again in UTF-8
     sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv], env=dict(os.environ, PYTHONUTF8="1")))
 PY = Path(os.environ.get("KIT_PY", R/".venv"))/("Scripts/python.exe" if WIN else "bin/python")   # the Python with faster-whisper (tools/setup.sh makes it)
-FONT = r"'C\:/Windows/Fonts/arial.ttf'" if WIN else "/System/Library/Fonts/Supplemental/Arial.ttf"   # as written inside an ffmpeg filter
+FONT = "C:/Windows/Fonts/arial.ttf" if WIN else "/System/Library/Fonts/Supplemental/Arial.ttf"
 NICE = [] if WIN else ["nice", "-n", "10"]; BASH = "bash"
 if WIN:
     w = os.path.expandvars(r"%LOCALAPPDATA%\Microsoft\WinGet")   # programs winget just installed, before the Claude app has been opened again

@@ -2,9 +2,9 @@
 KIT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); export PYTHONUTF8=1   # Windows would read Tagalog text in an old encoding
 WIN=; case "$(uname)" in MINGW*|MSYS*|CYGWIN*) WIN=1;; esac
 NICE="nice -n 10"; command -v nice >/dev/null || NICE=
-PYX="${KIT_PY:-$KIT/.venv}/bin/python"; FONT=/System/Library/Fonts/Supplemental/Arial.ttf
+PYX="${KIT_PY:-$KIT/.venv}/bin/python"
 if [ -n "$WIN" ]; then
-  PYX="${KIT_PY:-$KIT/.venv}/Scripts/python.exe"; FONT='C\:/Windows/Fonts/arial.ttf'
+  PYX="${KIT_PY:-$KIT/.venv}/Scripts/python.exe"
   winpath() { # programs winget just installed, before the Claude app has been opened again
     local w d; w="$(cygpath -u "$LOCALAPPDATA")/Microsoft/WinGet"
     for d in "$w/Links" "$w"/Packages/*/ "$w"/Packages/*/*/bin "/c/Program Files/nodejs"; do d=${d%/}; [ -d "$d" ] && case ":$PATH:" in *":$d:"*) ;; *) PATH="$PATH:$d";; esac; done; export PATH; }
